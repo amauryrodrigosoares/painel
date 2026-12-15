@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Painel de projetos</title>
+<style>
+:root { color-scheme: light dark; --fundo: light-dark(#fff, #16181b); --texto: light-dark(#1d2126, #e8eaed); --suave: light-dark(#5b636d, #a0a7b0); --linha: light-dark(#dfe2e6, #32363c); --ok: light-dark(#17733b, #5fce8a); --ruim: light-dark(#b3261e, #ff8a80); }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
+h1 { margin: 0 0 4px; font-size: 26px; }
+p { margin: 0; }
+small, .suave { color: var(--suave); font-size: 14px; }
+table { width: 100%; margin: 28px 0 16px; border-collapse: collapse; }
+th, td { padding: 12px 16px 12px 0; border-bottom: 1px solid var(--linha); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+th { color: var(--suave); font-size: 14px; font-weight: 500; }
+td small { display: block; }
+a { color: inherit; text-underline-offset: 3px; }
+code { font-size: 14px; }
+.estado { white-space: nowrap; font-weight: 600; color: var(--ruim); }
+.estado.ok { color: var(--ok); }
+.estado::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: currentColor; }
+@media (max-width: 720px) {
+  table, tbody, tr, td { display: block; }
+  thead { position: absolute; clip-path: inset(50%); }
+  tr { padding: 14px 0; border-bottom: 1px solid var(--linha); }
+  td { border: 0; padding: 2px 0; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Painel de projetos</h1>
+<p id="resumo">Carregando…</p>
+<p id="quando" class="suave"></p>
+<table>
+<thead><tr><th>Projeto</th><th>Estado</th><th>Endereço</th><th>Último deploy</th></tr></thead>
+<tbody id="sites"></tbody>
+</table>
+<p class="suave">“Provável”: o deploy foi manual e o commit foi deduzido pelo horário. “Conferido”: arquivos do site comparados com os do commit.</p>
+</main>
+<script>
+const novo = (tag, texto, classe) => {
+  const e = document.createElement(tag)
+  if (texto) e.textContent = texto
+  if (classe) e.className = classe
+  return e
+}
+const data = (iso, opcoes) => new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', ...opcoes })
+const origem = { provavel: ' provável', conferido: ' conferido' }
+
+function linha(s) {
+  const tr = novo('tr')
+  const [projeto, estado, endereco, deploy] = [0, 1, 2, 3].map(() => tr.appendChild(novo('td')))
+  projeto.append(novo('strong', s.nome), novo('small', s.descricao))
+  estado.append(novo('span', s.online ? 'Online' : 'Fora do ar', s.online ? 'estado ok' : 'estado'))
+  if (!s.online) estado.append(novo('small', s.http ? `HTTP ${s.http}` : 'Sem resposta'))
+  const a = novo('a', s.url.replace(/^https:\/\//, '').replace(/\/$/, ''))
+  a.href = s.url
+  endereco.append(a, novo('small', s.hospedagem))
+  if (s.commit) deploy.append(novo('code', s.commit), novo('span', origem[s.origem], 'suave'))
+  else deploy.append(novo('span', 'Deploy manual, sem commit'))
+  deploy.append(novo('small', s.publicado ? data(s.publicado, { dateStyle: 'short' }) : 'Data não disponível'))
+  return tr
+}
+
+fetch('status.json', { cache: 'no-store' })
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json() })
+  .then(({ verificado, sites }) => {
+    const ok = sites.filter((s) => s.online).length
+    resumo.textContent = `${ok} de ${sites.length} sites no ar.`
+    quando.textContent = `Verificado em ${data(verificado, { dateStyle: 'short', timeStyle: 'short' })}, horário de Brasília.`
+    // Quem está fora do ar aparece primeiro.
+    const ordem = [...sites].sort((a, b) => a.online - b.online)
+    document.getElementById('sites').replaceChildren(...ordem.map(linha))
+  })
+  .catch(() => { resumo.textContent = 'Não foi possível carregar os dados do painel.' })
+</script>
+</body>
+</html>

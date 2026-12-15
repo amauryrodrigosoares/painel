@@ -1,0 +1,139 @@
+[
+  {
+    "nome": "BandPrompts",
+    "descricao": "Prompts de estilo musical para o Suno",
+    "url": "https://bandprompts.com",
+    "hospedagem": "Netlify",
+    "netlify": "bandprompts",
+    "commit": "ac061f8",
+    "origem": "registrado",
+    "publicado": "2026-12-14T03:19:20Z"
+  },
+  {
+    "nome": "Hangar",
+    "descricao": "Ícones da aviação em 3D e acidentes fatais ano a ano",
+    "url": "https://hangar-aviacao.netlify.app",
+    "hospedagem": "Netlify",
+    "netlify": "hangar-aviacao",
+    "commit": "7cde4e0",
+    "origem": "provavel",
+    "publicado": "2026-12-14T03:02:16Z"
+  },
+  {
+    "nome": "ToneFlow",
+    "descricao": "Caderno de composição e assistente de harmonia",
+    "url": "https://toneflow-app.netlify.app",
+    "hospedagem": "Netlify",
+    "netlify": "toneflow-app",
+    "commit": "31bcc4a",
+    "origem": "provavel",
+    "publicado": "2026-12-05T13:21:22Z"
+  },
+  {
+    "nome": "Vox Me",
+    "descricao": "Descubra seu tipo de voz",
+    "url": "https://amauryrodrigosoares.github.io/vox-me/",
+    "hospedagem": "GitHub Pages",
+    "commit": "8e88c7c",
+    "origem": "registrado",
+    "publicado": "2026-12-05T14:54:19Z"
+  },
+  {
+    "nome": "Cinza Solar",
+    "descricao": "Repertório da banda, com letra e cifra",
+    "url": "https://cinza-solar.netlify.app",
+    "hospedagem": "Netlify",
+    "netlify": "cinza-solar",
+    "commit": "171858c",
+    "origem": "provavel",
+    "publicado": "2026-11-26T23:45:48Z"
+  },
+  {
+    "nome": "F1 Story Mode",
+    "descricao": "Histórico e estatísticas de Fórmula 1",
+    "url": "https://f1-story-mode.netlify.app",
+    "hospedagem": "Netlify",
+    "netlify": "f1-story-mode",
+    "commit": "a00e4d1",
+    "origem": "provavel",
+    "publicado": "2026-11-23T03:55:32Z"
+  },
+  {
+    "nome": "Língua na língua",
+    "descricao": "Palavras raras do português",
+    "url": "https://lingua-na-lingua.netlify.app",
+    "hospedagem": "Netlify",
+    "netlify": "lingua-na-lingua",
+    "commit": "56f83cc",
+    "origem": "provavel",
+    "publicado": "2026-11-21T20:18:17Z"
+  },
+  {
+    "nome": "Alagoinhas Ofertas",
+    "descricao": "Guia de comércios e ofertas de Alagoinhas-BA",
+    "url": "https://alagoinhas-ofertas.fly.dev",
+    "hospedagem": "Fly.io",
+    "commit": "3932759",
+    "origem": "conferido",
+    "publicado": null
+  },
+  {
+    "nome": "PanoramaNews",
+    "descricao": "Agregador e comparador de notícias",
+    "url": "https://panoramanews.fly.dev",
+    "hospedagem": "Fly.io",
+    "commit": "4dcb67d",
+    "origem": "conferido",
+    "publicado": null
+  },
+  {
+    "nome": "País×País",
+    "descricao": "Comparador de países",
+    "url": "https://countrycomparator.netlify.app",
+    "hospedagem": "Netlify",
+    "netlify": "countrycomparator",
+    "commit": "5db90ce",
+    "origem": "registrado",
+    "publicado": "2026-11-20T02:05:36Z"
+  },
+  {
+    "nome": "MuseFlow",
+    "descricao": "Ajuda para compor",
+    "url": "https://museflow25.netlify.app",
+    "hospedagem": "Netlify",
+    "netlify": "museflow25",
+    "commit": "41f6965",
+    "origem": "registrado",
+    "publicado": "2026-07-08T22:28:07Z"
+  },
+  {
+    "nome": "Esquizofrenia - BA",
+    "descricao": "Site da banda",
+    "url": "https://bandaesquizofrenia.netlify.app",
+    "hospedagem": "Netlify",
+    "netlify": "bandaesquizofrenia",
+    "commit": "1f2d172",
+    "origem": "registrado",
+    "publicado": "2026-02-11T02:06:55Z"
+  },
+  {
+    "nome": "Gmais Consultoria",
+    "descricao": "Site de representação comercial",
+    "url": "https://novo-gmais.netlify.app",
+    "hospedagem": "Netlify",
+    "netlify": "novo-gmais",
+    "commit": "4a8985c",
+    "origem": "registrado",
+    "publicado": "2026-02-07T12:06:57Z"
+  },
+  {
+    "nome": "TechTools",
+    "descricao": "Ferramentas para desenvolvedores",
+    "url": "https://amauryrodrigosoares-techtools.netlify.app",
+    "hospedagem": "Netlify",
+    "netlify": "amauryrodrigosoares-techtools",
+    "commit": "58c5e07",
+    "origem": "registrado",
+    "publicado": "2025-07-06T22:55:32Z"
+  }
+]
